@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Política de Privacidade do TEM</title>
 <meta name="description" content="Como o app TEM guarda seus dados: tudo fica no seu celular, sem conta e sem servidor próprio.">
@@ -33,76 +35,103 @@
 </header>
 <main id="conteudo" class="wrap doc">
   <h1>Política de Privacidade</h1>
-  <p class="date">Aplicativo TEM (br.com.tem.app) · Versão 1.8 · 23 de dezembro de 2026</p>
+  <p class="date">Aplicativo TEM (br.com.tem.app) e site tem-oficial.com.br · Versão 1.9 · 24 de dezembro de 2026</p>
 
   <div class="box">
-    <b>Resumo:</b> o TEM não tem cadastro, não tem servidor próprio e não coleta seus dados. Tudo o que você registra fica guardado só no seu celular. O app só usa a internet para buscar o nome de um produto pelo código de barras (na Open Food Facts) e para ler uma nota fiscal no site da Secretaria da Fazenda, quando você pede.
+    <b>Resumo:</b> o TEM não tem cadastro nem servidor próprio. O que você registra fica guardado só no seu celular, e nós não temos acesso. O app usa a internet para buscar um produto pelo código de barras (Open Food Facts) e para ler uma nota fiscal no site da Secretaria da Fazenda, só quando você pede. O leitor de câmera do Google (ML Kit) envia ao Google métricas técnicas de uso, sem imagens. O formulário de opinião é opcional e abre fora do app, no Google Forms.
   </div>
 
-  <h2>1. Quem somos</h2>
-  <p>O TEM é um aplicativo de controle de alimentos em casa, criado como projeto acadêmico no Brasil. Contato sobre privacidade: <a href="mailto:tem.app.oficial@gmail.com">tem.app.oficial@gmail.com</a>.</p>
+  <h2 id="quem">1. Quem somos</h2>
+  <p>O TEM é um aplicativo de controle de alimentos em casa, criado como projeto acadêmico em Curitiba, no Brasil, pela equipe do projeto TEM, que responde por esta política. Contato sobre privacidade, dados e segurança: <a href="mailto:tem.app.oficial@gmail.com">tem.app.oficial@gmail.com</a>.</p>
 
-  <h2>2. Quais dados o app guarda e onde</h2>
-  <p>Os dados abaixo ficam armazenados apenas na memória interna do seu celular. Eles não são enviados para nós nem para terceiros, e não são copiados para o backup automático do Google.</p>
+  <h2 id="dados">2. Quais dados o app guarda, para quê e com qual base legal</h2>
+  <p>Os dados abaixo ficam apenas na memória interna do seu celular, na área reservada do app. Eles não são enviados para nós nem para terceiros. O app pede só o que cada função precisa: nada de documento, endereço, telefone, localização ou contatos.</p>
   <div class="scroll"><table>
-    <tr><th>Dado</th><th>Para que serve</th></tr>
-    <tr><td>Nome das pessoas da casa</td><td>Separar o cardápio e os avisos de cada pessoa</td></tr>
-    <tr><td><b>Dados de dieta (dados de saúde):</b> meta de calorias, objetivo, macros, <b>alergias, intolerâncias e preferências alimentares</b> de cada pessoa, o que cada uma comeu, refeições fixas e cardápios</td><td>Montar a dieta, tirar do cardápio o que a pessoa não pode ou não quer comer e avisar quando um produto da despensa tem algo que alguém da casa não pode comer</td></tr>
-    <tr><td>Orçamento mensal e meta de calorias</td><td>Calcular quanto do orçamento você usou e o progresso da dieta</td></tr>
+    <tr><th>Dado</th><th>Finalidade</th><th>Base legal (LGPD)</th></tr>
+    <tr><td>Nome (ou apelido) das pessoas da casa</td><td>Separar o cardápio e os avisos de cada pessoa</td><td rowspan="6">Execução do serviço que você pediu (art. 7º, V)</td></tr>
     <tr><td>Alimentos, quantidades, validades, locais e categorias</td><td>Mostrar o estoque, o que está acabando e o que vence logo</td></tr>
-    <tr><td>Valores pagos nas compras</td><td>Calcular os gastos do mês e por categoria</td></tr>
-    <tr><td>Refeições e ingredientes da dieta</td><td>Dar baixa no estoque e calcular quantos dias a despensa cobre</td></tr>
-    <tr><td>Códigos de barras já lidos, a tabela nutricional e os alergênicos de cada produto</td><td>Reconhecer o produto na próxima vez, sem internet, calcular as calorias e mostrar os alergênicos</td></tr>
-    <tr><td>Receitas favoritas</td><td>Dar preferência a elas no cardápio sugerido</td></tr>
-    <tr><td>Cardápios aceitos e pratos marcados como feitos</td><td>Mostrar o cardápio do dia e somar as calorias consumidas</td></tr>
-    <tr><td>Preços que você edita para os ingredientes</td><td>Estimar o custo dos cardápios</td></tr>
+    <tr><td>Orçamento, valores pagos nas compras e preços editados</td><td>Calcular os gastos do mês e o custo dos cardápios</td></tr>
+    <tr><td>Códigos de barras já lidos, com tabela nutricional e alergênicos do produto</td><td>Reconhecer o produto na próxima vez, sem internet</td></tr>
+    <tr><td>Lista de compras, receitas criadas e favoritas, buscas recentes</td><td>Montar a lista, o cardápio e facilitar a busca</td></tr>
+    <tr><td>Configurações do app, como tema, horário dos avisos, número de dias de uso e se o convite para dar opinião já apareceu</td><td>Lembrar suas escolhas e mostrar o convite uma vez só</td></tr>
+    <tr><td><b>Dados de dieta (dados de saúde):</b> meta de calorias, objetivo, macros, <b>alergias, intolerâncias e preferências alimentares</b>, o que cada pessoa comeu, refeições fixas e cardápios</td><td>Montar a dieta, tirar do cardápio o que a pessoa não pode ou não quer comer e avisar sobre produtos da despensa</td><td>Consentimento específico e destacado (art. 11, I)</td></tr>
   </table></div>
-  <p>O TEM não usa ferramentas de estatística, rastreamento ou publicidade.</p>
+  <p>O TEM não tem publicidade, não vende dados e não rastreia você em outros apps ou sites.</p>
 
-  <h2>2.1 Dados de saúde: autorização separada</h2>
-  <p>Alergias, intolerâncias, preferências, metas e o que você comeu são dados de saúde (dados sensíveis, pela LGPD). O TEM só guarda esses dados com a sua autorização, pedida à parte no cadastro (“Autorizo guardar meus dados de dieta”). Eles ficam <b>só neste celular</b>: não são enviados a nenhum servidor, nem à Open Food Facts. Você pode desligar a qualquer momento em Configurações › Dados de dieta: ao desligar, metas, macros, alergias, intolerâncias, preferências, o que cada pessoa comeu, refeições fixas e cardápios são <b>apagados</b> do celular. Estoque, gastos e receitas continuam.</p>
-  <p>As informações de alergênicos (das receitas, da Open Food Facts ou marcadas por você) podem estar incompletas. O app avisa: confira sempre o rótulo dos produtos, porque ele pode não saber de traços ou contaminação cruzada.</p>
+  <h2 id="saude">2.1 Dados de saúde: autorização separada</h2>
+  <p>O TEM só guarda os dados de dieta com a sua autorização, pedida à parte no cadastro (“Autorizo guardar meus dados de dieta”). Eles ficam <b>só neste celular</b>: não são enviados a nenhum servidor, nem à Open Food Facts. Você pode retirar a autorização a qualquer momento em Configurações › Dados de dieta: ao desligar, metas, macros, alergias, intolerâncias, preferências, o que cada pessoa comeu, refeições fixas e cardápios são <b>apagados</b> do celular. Estoque, gastos e receitas continuam.</p>
+  <p>As informações de alergênicos (das receitas, da Open Food Facts ou marcadas por você) podem estar incompletas. Confira sempre o rótulo: o app pode não saber de traços ou contaminação cruzada.</p>
 
-  <h2>3. Quando o app usa a internet</h2>
+  <h2 id="internet">3. Quando o app usa a internet</h2>
   <ul>
-    <li><b>Código de barras:</b> quando você lê ou digita um código, só o número do código é enviado à <a href="https://world.openfoodfacts.org/privacy">Open Food Facts</a>, uma base de dados aberta de alimentos. O app recebe de volta o nome, o tamanho da embalagem, a tabela nutricional e os alergênicos e traços informados para o produto. O pedido não leva seu nome nem outros dados seus.</li>
-    <li><b>Vídeo da receita:</b> o botão “Ver vídeo” abre o YouTube (app ou navegador) com uma busca pelo nome da receita. O TEM não envia dados seus; o uso do YouTube segue a <a href="https://policies.google.com/privacy?hl=pt-BR">Política de Privacidade do Google</a>.</li>
-    <li><b>Permissão de câmera:</b> o TEM pede a permissão de câmera e só liga a câmera traseira quando você toca em “Código de barras” ou em “Fotografar a data”. Nada é gravado em vídeo, e nenhuma imagem sai do celular.</li>
-    <li><b>Foto da validade:</b> ao tocar em “Fotografar a data”, o TEM fotografa só a área da moldura e lê a data com o reconhecimento de texto do Google ML Kit, que roda no próprio celular, sem internet. A foto não é enviada a ninguém nem salva na galeria; fica só no armazenamento temporário do app.</li>
-    <li><b>Leitor de código de barras:</b> a leitura é feita no próprio celular pelo Google ML Kit. Se você negar a permissão de câmera, o app usa o leitor do Google Play Services. O uso do Google Play Services segue a <a href="https://policies.google.com/privacy?hl=pt-BR">Política de Privacidade do Google</a>.</li>
-    <li><b>Nota fiscal (NFC-e):</b> quando você lê o QR code de um cupom fiscal, o app abre o endereço público da nota no site da Secretaria da Fazenda do estado, o mesmo que abriria no navegador. O TEM usa apenas nome, quantidade e valor dos produtos. Se a nota tiver seu CPF, ele não é guardado pelo app.</li>
+    <li><b>Código de barras:</b> quando você lê ou digita um código, só o número dele é enviado à <a href="https://world.openfoodfacts.org/privacy" rel="noopener noreferrer">Open Food Facts</a>, uma base aberta de alimentos mantida por uma associação francesa. O app recebe o nome, o tamanho da embalagem, a tabela nutricional e os alergênicos do produto. Como em qualquer acesso à internet, o servidor vê o endereço IP da sua conexão. O pedido não leva seu nome nem outros dados seus. Dados de produtos: Open Food Facts, licença ODbL.</li>
+    <li><b>Nota fiscal (NFC-e):</b> quando você lê o QR code de um cupom, o app abre o endereço público da nota no site da Secretaria da Fazenda do estado, o mesmo que abriria no navegador. Endereços que não são da Sefaz são recusados. O TEM usa apenas loja, data, nome, quantidade e valor dos produtos. Se a nota tiver seu CPF, ele não é guardado pelo app.</li>
+    <li><b>Leitura pela câmera (Google ML Kit):</b> o código de barras e a data de validade são lidos no próprio celular. As imagens <b>não</b> são enviadas. O ML Kit envia ao Google, de forma criptografada, <a href="https://developers.google.com/ml-kit/android-data-disclosure" rel="noopener noreferrer">métricas técnicas para diagnóstico e análise de uso</a>: modelo e sistema do aparelho, versão do app, identificador da instalação (que não identifica você), tempo de leitura e códigos de erro. O TEM não recebe essas métricas. Se você negar a permissão de câmera, o app usa o leitor do Google Play Services. Vale a <a href="https://policies.google.com/privacy?hl=pt-BR" rel="noopener noreferrer">Política de Privacidade do Google</a>.</li>
+    <li><b>Foto da validade:</b> o TEM fotografa só a área da moldura, lê a data e apaga a foto em seguida. Ela não vai para a galeria.</li>
+  </ul>
+  <p>A câmera traseira só liga quando você toca em “Código de barras”, “Nota fiscal” ou “Fotografar a data”.</p>
+
+  <h2 id="links">3.1 Links que abrem fora do app</h2>
+  <p>Estes botões abrem outro app ou o navegador do celular. A partir daí, valem as regras de cada serviço, e o TEM não envia seus dados a eles:</p>
+  <ul>
+    <li><b>Vídeo da receita:</b> abre o YouTube com uma busca pelo nome da receita.</li>
+    <li><b>Instagram e LinkedIn do TEM:</b> abrem o app ou o site da rede social.</li>
+    <li><b>Site, política e termos:</b> abrem tem-oficial.com.br.</li>
   </ul>
 
-  <h2>4. Avisos no celular</h2>
+  <h2 id="formulario">3.2 Formulário de opinião e lista de espera (Google Forms)</h2>
+  <p>Responder é opcional, e o app funciona igual sem isso. O formulário abre no Google Forms, fora do app, e pede: nome, e-mail, tipo de celular, se você quer testar o app, região onde mora, o que mais incomoda na sua casa e como conheceu o TEM. É para maiores de 18 anos.</p>
+  <ul>
+    <li><b>Para quê:</b> avisar do lançamento, liberar os 30 dias grátis prometidos a quem entra na lista, convidar para testes e pedir sua opinião.</li>
+    <li><b>Base legal:</b> seu consentimento (art. 7º, I), marcado no próprio formulário.</li>
+    <li><b>Quem trata:</b> as respostas ficam na conta Google do projeto. O Google atua como operador e segue a <a href="https://policies.google.com/privacy?hl=pt-BR" rel="noopener noreferrer">política dele</a>; os servidores podem ficar fora do Brasil. Não vendemos nem repassamos as respostas.</li>
+    <li><b>Por quanto tempo:</b> só enquanto servirem para as finalidades acima. Para sair da lista e apagar seus dados antes disso, escreva para <a href="mailto:tem.app.oficial@gmail.com">tem.app.oficial@gmail.com</a>.</li>
+    <li><b>Não escreva</b> no formulário dados de saúde (alergias, doenças, dieta), documentos ou senhas.</li>
+  </ul>
+
+  <h2 id="avisos">4. Avisos no celular</h2>
   <p>Os avisos de validade e de itens acabando são criados pelo próprio celular, sem passar pela internet. Você pode desligá-los nas configurações do app ou do Android.</p>
 
-  <h2>4.1 Widgets na tela inicial</h2>
+  <h2 id="widgets">4.1 Widgets na tela inicial</h2>
   <p>Se você adicionar os widgets do TEM à tela inicial do Android, eles mostram quantos itens estão acabando ou vencendo, os nomes dos alimentos que vencem primeiro, o gasto do mês e o total de calorias do dia. Para isso, o app guarda um resumo pequeno no próprio celular, que não é enviado a ninguém. Alergias, intolerâncias, refeições e nomes de pessoas não entram nesse resumo. Com “Dados de dieta” desligado, o widget não mostra calorias. Quem vê a sua tela inicial vê o que está no widget; para tirar, é só remover o widget.</p>
 
-  <h2>5. Backup</h2>
-  <p>A opção “Exportar backup” gera um arquivo com seus dados e abre a tela de compartilhamento do Android. Você escolhe onde salvar (Google Drive, e-mail etc.). A partir daí, o arquivo segue as regras do serviço que você escolheu.</p>
+  <h2 id="backup">5. Backup</h2>
+  <p><b>Backup automático do Android: desligado.</b> Escolhemos não incluir os dados do TEM no backup do Google nem na transferência automática para um celular novo, porque eles podem ter dados de saúde. Por isso, se você trocar ou perder o aparelho sem ter exportado um backup, não há como recuperar.</p>
+  <p><b>Backup manual:</b> a opção “Exportar backup” gera um arquivo com todos os seus dados, inclusive os de dieta, e abre a tela de compartilhamento do Android. Você escolhe onde salvar, e a partir daí o arquivo segue as regras do serviço escolhido. O arquivo não tem senha: guarde em um lugar só seu.</p>
 
-  <h2>6. Seus direitos (LGPD)</h2>
-  <p>Como os dados ficam só no seu aparelho, você mesmo tem acesso total a eles. Pela Lei Geral de Proteção de Dados (Lei 13.709/2018), você pode consultar, corrigir e apagar seus dados. No app: edite qualquer item, use “Exportar backup” para ter uma cópia, “Dados de dieta” para apagar só os dados de saúde e “Apagar todos os meus dados” em Configurações para excluir tudo. Desinstalar o app também apaga todos os dados do celular.</p>
+  <h2 id="tempo">6. Por quanto tempo os dados ficam e como apagar</h2>
+  <p>Os dados ficam no celular até você apagar. Você pode apagar um item, desligar “Dados de dieta” para apagar só os dados de saúde ou usar “Apagar todos os meus dados”, em Configurações, para excluir tudo. Desinstalar o app também apaga tudo do celular. Arquivos de backup que você salvou em outro lugar precisam ser apagados por você.</p>
 
-  <h2>7. Crianças</h2>
-  <p>O TEM é destinado ao público geral e não coleta dados de crianças.</p>
+  <h2 id="direitos">7. Seus direitos (LGPD)</h2>
+  <p>A Lei Geral de Proteção de Dados (Lei 13.709/2018) garante a você confirmar se há tratamento, acessar, corrigir, levar para outro serviço, apagar seus dados, saber com quem são compartilhados e retirar o consentimento. No app você faz isso sozinho: edite qualquer registro, use “Exportar backup” para ter uma cópia e as opções acima para apagar. Para as respostas do formulário, escreva para <a href="mailto:tem.app.oficial@gmail.com">tem.app.oficial@gmail.com</a>. Se achar que não atendemos bem, você pode reclamar na <a href="https://www.gov.br/anpd/pt-br" rel="noopener noreferrer">Autoridade Nacional de Proteção de Dados (ANPD)</a>.</p>
 
-  <h2>8. Saúde</h2>
-  <p>As metas e os cardápios sugeridos são automáticos e não substituem a orientação de um nutricionista ou médico. Metas abaixo de 1.200 kcal por dia geram um aviso no app.</p>
+  <h2 id="cookies">8. Cookies</h2>
+  <p><b>No app:</b> o TEM não usa cookies de rastreamento, estatística ou publicidade. Ao ler uma nota fiscal ou um produto, o site consultado pode criar um cookie técnico para concluir aquela consulta; o TEM não usa esse cookie para identificar você.</p>
+  <p><b>Neste site:</b> não usamos nenhum cookie, contador de visitas ou publicidade, por isso não há aviso de cookies. O site é hospedado no GitHub Pages, que pode registrar dados técnicos de acesso, como o endereço IP, por segurança, conforme a <a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">política de privacidade do GitHub</a>.</p>
+  <p><b>Em outros sites:</b> Google Forms, YouTube, Instagram e LinkedIn têm cookies próprios quando você os abre.</p>
 
-  <h2>9. Mudanças nesta política</h2>
-  <p>Se esta política mudar, a nova versão será publicada nesta página com a data atualizada.</p>
+  <h2 id="seguranca">9. Segurança e incidentes</h2>
+  <p>Os dados ficam na área do celular que só o próprio app consegue ler, protegida pelo bloqueio de tela e pela criptografia do Android. Toda conexão usa HTTPS. Mantenha o bloqueio de tela ligado e o Android atualizado. Achou uma falha de segurança? Escreva para <a href="mailto:tem.app.oficial@gmail.com">tem.app.oficial@gmail.com</a>. Se houver um incidente que possa causar risco ou dano relevante, avisaremos as pessoas atingidas e a ANPD no prazo da lei, hoje de três dias úteis.</p>
+
+  <h2 id="automatico">10. Cardápio automático e inteligência artificial</h2>
+  <p>O cardápio é uma sugestão automática, feita com regras e contas no próprio celular, a partir da sua meta, das suas restrições e do que há na despensa. O TEM não usa inteligência artificial generativa e não envia seus dados a serviços de IA. O único reconhecimento automático é a leitura do código de barras e da data pela câmera. As sugestões não substituem um nutricionista ou médico. Metas abaixo de 1.200 kcal por dia geram um aviso no app.</p>
+
+  <h2 id="criancas">11. Crianças</h2>
+  <p>O TEM é destinado a adultos. Se um adulto cadastrar uma criança da casa, os dados dela seguem as mesmas regras: ficam só naquele celular. O formulário é só para maiores de 18 anos.</p>
+
+  <h2 id="mudancas">12. Mudanças nesta política</h2>
+  <p>Se esta política mudar, a nova versão será publicada nesta página com a data atualizada. Se um dia o TEM passar a ter conta, servidor ou pagamento, avisaremos antes no app.</p>
 </main>
 <footer>
   <div class="wrap">
     <ul>
-      <li><a href="https://www.instagram.com/tem.app.oficial/" rel="noopener">Instagram @tem.app.oficial</a></li>
+      <li><a href="https://www.instagram.com/tem.app.oficial/" rel="noopener noreferrer">Instagram @tem.app.oficial</a></li>
+      <li><a href="https://www.linkedin.com/company/temofficial/" rel="noopener noreferrer">LinkedIn do TEM</a></li>
       <li class="c">Contato: <a href="mailto:tem.app.oficial@gmail.com">tem.app.oficial@gmail.com</a></li>
       <li><a href="privacy.html">Política de Privacidade</a></li>
       <li><a href="termos.html">Termos de Uso</a></li>
     </ul>
-    <span class="c">© 2026 TEM</span>
+    <span class="c">TEM: projeto acadêmico de Curitiba, feito pela equipe do projeto TEM. © 2026</span>
   </div>
 </footer>
 </body>

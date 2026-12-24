@@ -117,3 +117,6 @@ th{font-weight:800}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media (min-width:1080px){.strip{gap:20px;overflow-x:visible}.strip figure{width:192px}.strip .phone{border-width:6px;border-radius:28px}.strip .phone img{border-radius:22px}}
+
+.ic.mustard{background:var(--mustard)}.ic.sage{background:var(--sage)}.ic.coral{background:var(--coral)}.ic.leaf{background:var(--leaf)}
+.prints .nota{margin:4px 0 0;color:var(--muted);font-size:15px}
