@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Página não encontrada | TEM</title>
@@ -15,28 +15,50 @@
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
+<script src="/config.js" defer></script>
+<script src="/site.js" defer></script>
 </head>
 <body>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="i-logo" viewBox="0 0 64 64"><path class="logo-line" d="M10 28 32 11l22 17v12c0 3-1 4-4 5M44 52H18a8 8 0 0 1-8-8V28" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="26" width="10" height="8" rx="2" fill="#E3AC33"/><rect x="31" y="23" width="12" height="11" rx="2" fill="#6A9E78"/><rect class="logo-fill" x="17" y="36" width="28" height="2.5" rx="1.2"/><rect x="18" y="41" width="12" height="7" rx="2" fill="#DD7350"/><path d="M40 46l5 5 12-13" fill="none" stroke="#7BB85C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M16.8 7.2h.01"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M8 11v5M8 8v.01M12 16v-5M12 13.2c0-1.4.9-2.2 2-2.2s2 .8 2 2.2V16"/></symbol>
+  <symbol id="i-email" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 6 8-6"/></symbol>
+</svg>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<header class="wrap top">
-  <a class="brand" href="/" aria-label="TEM, página inicial"><svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><path class="logo-line" d="M10 28 32 11l22 17v12c0 3-1 4-4 5M44 52H18a8 8 0 0 1-8-8V28" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="26" width="10" height="8" rx="2" fill="#E3AC33"/><rect x="31" y="23" width="12" height="11" rx="2" fill="#6A9E78"/><rect class="logo-fill" x="17" y="36" width="28" height="2.5" rx="1.2"/><rect x="18" y="41" width="12" height="7" rx="2" fill="#DD7350"/><path d="M40 46l5 5 12-13" fill="none" stroke="#7BB85C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>TEM</a>
-  <nav aria-label="Principal"><a class="opt" href="/#funcoes">O que faz</a><a class="opt" href="/#telas">Telas</a><a href="/privacy.html">Privacidade</a></nav>
+<header class="topo">
+  <div class="wrap topo-l">
+    <a class="marca" href="/" aria-label="TEM, página inicial"><svg width="36" height="36" aria-hidden="true"><use href="#i-logo"/></svg>TEM</a>
+    <nav class="menu" aria-label="Principal">
+      <button class="menu-b" type="button" aria-expanded="false" aria-controls="menu-l" aria-label="Abrir menu"><span></span><span></span></button>
+      <div class="menu-l" id="menu-l">
+        <a href="/#funcoes">O que faz</a>
+        <a href="/#telas">Telas</a>
+        <a href="/#privacidade">Privacidade</a>
+      </div>
+    </nav>
+    <!-- O endereço da lista de espera fica em config.js. O e-mail abaixo só vale se o JavaScript estiver desligado. -->
+    <a class="btn mini" data-lista href="mailto:tem.app.oficial@gmail.com?subject=Lista%20de%20espera" target="_blank" rel="noopener noreferrer">Lista de espera</a>
+  </div>
 </header>
 <main id="conteudo" class="wrap lost">
   <h1>Essa página não tem</h1>
   <p>O endereço pode ter mudado ou sido digitado errado.</p>
-  <a class="play" href="/">Voltar para o início</a>
+  <a class="btn grande" href="/">Voltar para o início</a>
 </main>
-<footer>
+<footer class="rodape">
   <div class="wrap">
-    <ul>
-      <li><a href="https://www.instagram.com/tem.app.oficial/" rel="noopener noreferrer">Instagram @tem.app.oficial</a></li>
-      <li><a href="https://www.linkedin.com/company/temofficial/" rel="noopener noreferrer">LinkedIn do TEM</a></li>
-      <li class="c">Contato: <a href="mailto:tem.app.oficial@gmail.com">tem.app.oficial@gmail.com</a></li>
+    <a class="marca" href="/" aria-label="TEM, página inicial"><svg width="36" height="36" aria-hidden="true"><use href="#i-logo"/></svg>TEM</a>
+    <ul class="r-redes">
+      <li><a href="https://www.instagram.com/tem.app.oficial/" target="_blank" rel="noopener noreferrer" aria-label="Instagram, abre em outra aba"><svg class="i" width="22" height="22" aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a></li>
+      <li><a href="https://www.linkedin.com/company/temofficial/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn, abre em outra aba"><svg class="i" width="22" height="22" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a></li>
+      <li><a href="mailto:tem.app.oficial@gmail.com"><svg class="i" width="22" height="22" aria-hidden="true"><use href="#i-email"/></svg>tem.app.oficial@gmail.com</a></li>
+    </ul>
+    <ul class="r-legal">
       <li><a href="/privacy.html">Política de Privacidade</a></li>
       <li><a href="/termos.html">Termos de Uso</a></li>
     </ul>
-    <span class="c">TEM: projeto acadêmico de Curitiba, feito pela equipe do projeto TEM. © 2026</span>
+    <p>© 2026 TEM. Projeto acadêmico de Curitiba, feito pela equipe do projeto TEM.</p>
   </div>
 </footer>
 </body>

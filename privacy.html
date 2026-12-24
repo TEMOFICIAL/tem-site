@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Política de Privacidade do TEM</title>
@@ -26,12 +26,31 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script src="config.js" defer></script>
+<script src="site.js" defer></script>
 </head>
 <body>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="i-logo" viewBox="0 0 64 64"><path class="logo-line" d="M10 28 32 11l22 17v12c0 3-1 4-4 5M44 52H18a8 8 0 0 1-8-8V28" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="26" width="10" height="8" rx="2" fill="#E3AC33"/><rect x="31" y="23" width="12" height="11" rx="2" fill="#6A9E78"/><rect class="logo-fill" x="17" y="36" width="28" height="2.5" rx="1.2"/><rect x="18" y="41" width="12" height="7" rx="2" fill="#DD7350"/><path d="M40 46l5 5 12-13" fill="none" stroke="#7BB85C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M16.8 7.2h.01"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M8 11v5M8 8v.01M12 16v-5M12 13.2c0-1.4.9-2.2 2-2.2s2 .8 2 2.2V16"/></symbol>
+  <symbol id="i-email" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 6 8-6"/></symbol>
+</svg>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<header class="wrap top">
-  <a class="brand" href="./" aria-label="TEM, página inicial"><svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><path class="logo-line" d="M10 28 32 11l22 17v12c0 3-1 4-4 5M44 52H18a8 8 0 0 1-8-8V28" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="26" width="10" height="8" rx="2" fill="#E3AC33"/><rect x="31" y="23" width="12" height="11" rx="2" fill="#6A9E78"/><rect class="logo-fill" x="17" y="36" width="28" height="2.5" rx="1.2"/><rect x="18" y="41" width="12" height="7" rx="2" fill="#DD7350"/><path d="M40 46l5 5 12-13" fill="none" stroke="#7BB85C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>TEM</a>
-  <nav aria-label="Principal"><a class="opt" href="./#funcoes">O que faz</a><a class="opt" href="./#telas">Telas</a><a href="privacy.html">Privacidade</a></nav>
+<header class="topo">
+  <div class="wrap topo-l">
+    <a class="marca" href="./" aria-label="TEM, página inicial"><svg width="36" height="36" aria-hidden="true"><use href="#i-logo"/></svg>TEM</a>
+    <nav class="menu" aria-label="Principal">
+      <button class="menu-b" type="button" aria-expanded="false" aria-controls="menu-l" aria-label="Abrir menu"><span></span><span></span></button>
+      <div class="menu-l" id="menu-l">
+        <a href="./#funcoes">O que faz</a>
+        <a href="./#telas">Telas</a>
+        <a href="./#privacidade">Privacidade</a>
+      </div>
+    </nav>
+    <!-- O endereço da lista de espera fica em config.js. O e-mail abaixo só vale se o JavaScript estiver desligado. -->
+    <a class="btn mini" data-lista href="mailto:tem.app.oficial@gmail.com?subject=Lista%20de%20espera" target="_blank" rel="noopener noreferrer">Lista de espera</a>
+  </div>
 </header>
 <main id="conteudo" class="wrap doc">
   <h1>Política de Privacidade</h1>
@@ -64,9 +83,9 @@
 
   <h2 id="internet">3. Quando o app usa a internet</h2>
   <ul>
-    <li><b>Código de barras:</b> quando você lê ou digita um código, só o número dele é enviado à <a href="https://world.openfoodfacts.org/privacy" rel="noopener noreferrer">Open Food Facts</a>, uma base aberta de alimentos mantida por uma associação francesa. O app recebe o nome, o tamanho da embalagem, a tabela nutricional e os alergênicos do produto. Como em qualquer acesso à internet, o servidor vê o endereço IP da sua conexão. O pedido não leva seu nome nem outros dados seus. Dados de produtos: Open Food Facts, licença ODbL.</li>
+    <li><b>Código de barras:</b> quando você lê ou digita um código, só o número dele é enviado à <a href="https://world.openfoodfacts.org/privacy" target="_blank" rel="noopener noreferrer">Open Food Facts</a>, uma base aberta de alimentos mantida por uma associação francesa. O app recebe o nome, o tamanho da embalagem, a tabela nutricional e os alergênicos do produto. Como em qualquer acesso à internet, o servidor vê o endereço IP da sua conexão. O pedido não leva seu nome nem outros dados seus. Dados de produtos: Open Food Facts, licença ODbL.</li>
     <li><b>Nota fiscal (NFC-e):</b> quando você lê o QR code de um cupom, o app abre o endereço público da nota no site da Secretaria da Fazenda do estado, o mesmo que abriria no navegador. Endereços que não são da Sefaz são recusados. O TEM usa apenas loja, data, nome, quantidade e valor dos produtos. Se a nota tiver seu CPF, ele não é guardado pelo app.</li>
-    <li><b>Leitura pela câmera (Google ML Kit):</b> o código de barras e a data de validade são lidos no próprio celular. As imagens <b>não</b> são enviadas. O ML Kit envia ao Google, de forma criptografada, <a href="https://developers.google.com/ml-kit/android-data-disclosure" rel="noopener noreferrer">métricas técnicas para diagnóstico e análise de uso</a>: modelo e sistema do aparelho, versão do app, identificador da instalação (que não identifica você), tempo de leitura e códigos de erro. O TEM não recebe essas métricas. Se você negar a permissão de câmera, o app usa o leitor do Google Play Services. Vale a <a href="https://policies.google.com/privacy?hl=pt-BR" rel="noopener noreferrer">Política de Privacidade do Google</a>.</li>
+    <li><b>Leitura pela câmera (Google ML Kit):</b> o código de barras e a data de validade são lidos no próprio celular. As imagens <b>não</b> são enviadas. O ML Kit envia ao Google, de forma criptografada, <a href="https://developers.google.com/ml-kit/android-data-disclosure" target="_blank" rel="noopener noreferrer">métricas técnicas para diagnóstico e análise de uso</a>: modelo e sistema do aparelho, versão do app, identificador da instalação (que não identifica você), tempo de leitura e códigos de erro. O TEM não recebe essas métricas. Se você negar a permissão de câmera, o app usa o leitor do Google Play Services. Vale a <a href="https://policies.google.com/privacy?hl=pt-BR" target="_blank" rel="noopener noreferrer">Política de Privacidade do Google</a>.</li>
     <li><b>Foto da validade:</b> o TEM fotografa só a área da moldura, lê a data e apaga a foto em seguida. Ela não vai para a galeria.</li>
   </ul>
   <p>A câmera traseira só liga quando você toca em “Código de barras”, “Nota fiscal” ou “Fotografar a data”.</p>
@@ -84,7 +103,7 @@
   <ul>
     <li><b>Para quê:</b> avisar do lançamento, liberar os 30 dias grátis prometidos a quem entra na lista, convidar para testes e pedir sua opinião.</li>
     <li><b>Base legal:</b> seu consentimento (art. 7º, I), marcado no próprio formulário.</li>
-    <li><b>Quem trata:</b> as respostas ficam na conta Google do projeto. O Google atua como operador e segue a <a href="https://policies.google.com/privacy?hl=pt-BR" rel="noopener noreferrer">política dele</a>; os servidores podem ficar fora do Brasil. Não vendemos nem repassamos as respostas.</li>
+    <li><b>Quem trata:</b> as respostas ficam na conta Google do projeto. O Google atua como operador e segue a <a href="https://policies.google.com/privacy?hl=pt-BR" target="_blank" rel="noopener noreferrer">política dele</a>; os servidores podem ficar fora do Brasil. Não vendemos nem repassamos as respostas.</li>
     <li><b>Por quanto tempo:</b> só enquanto servirem para as finalidades acima. Para sair da lista e apagar seus dados antes disso, escreva para <a href="mailto:tem.app.oficial@gmail.com">tem.app.oficial@gmail.com</a>.</li>
     <li><b>Não escreva</b> no formulário dados de saúde (alergias, doenças, dieta), documentos ou senhas.</li>
   </ul>
@@ -103,11 +122,11 @@
   <p>Os dados ficam no celular até você apagar. Você pode apagar um item, desligar “Dados de dieta” para apagar só os dados de saúde ou usar “Apagar todos os meus dados”, em Configurações, para excluir tudo. Desinstalar o app também apaga tudo do celular. Arquivos de backup que você salvou em outro lugar precisam ser apagados por você.</p>
 
   <h2 id="direitos">7. Seus direitos (LGPD)</h2>
-  <p>A Lei Geral de Proteção de Dados (Lei 13.709/2018) garante a você confirmar se há tratamento, acessar, corrigir, levar para outro serviço, apagar seus dados, saber com quem são compartilhados e retirar o consentimento. No app você faz isso sozinho: edite qualquer registro, use “Exportar backup” para ter uma cópia e as opções acima para apagar. Para as respostas do formulário, escreva para <a href="mailto:tem.app.oficial@gmail.com">tem.app.oficial@gmail.com</a>. Se achar que não atendemos bem, você pode reclamar na <a href="https://www.gov.br/anpd/pt-br" rel="noopener noreferrer">Autoridade Nacional de Proteção de Dados (ANPD)</a>.</p>
+  <p>A Lei Geral de Proteção de Dados (Lei 13.709/2018) garante a você confirmar se há tratamento, acessar, corrigir, levar para outro serviço, apagar seus dados, saber com quem são compartilhados e retirar o consentimento. No app você faz isso sozinho: edite qualquer registro, use “Exportar backup” para ter uma cópia e as opções acima para apagar. Para as respostas do formulário, escreva para <a href="mailto:tem.app.oficial@gmail.com">tem.app.oficial@gmail.com</a>. Se achar que não atendemos bem, você pode reclamar na <a href="https://www.gov.br/anpd/pt-br" target="_blank" rel="noopener noreferrer">Autoridade Nacional de Proteção de Dados (ANPD)</a>.</p>
 
   <h2 id="cookies">8. Cookies</h2>
   <p><b>No app:</b> o TEM não usa cookies de rastreamento, estatística ou publicidade. Ao ler uma nota fiscal ou um produto, o site consultado pode criar um cookie técnico para concluir aquela consulta; o TEM não usa esse cookie para identificar você.</p>
-  <p><b>Neste site:</b> não usamos nenhum cookie, contador de visitas ou publicidade, por isso não há aviso de cookies. O site é hospedado no GitHub Pages, que pode registrar dados técnicos de acesso, como o endereço IP, por segurança, conforme a <a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">política de privacidade do GitHub</a>.</p>
+  <p><b>Neste site:</b> não usamos nenhum cookie, contador de visitas ou publicidade, por isso não há aviso de cookies. Se você tocar em "Curti a ideia", uma marca fica guardada só no seu navegador para lembrar a curtida. Ela não é enviada a ninguém, e tocar de novo a apaga. O site é hospedado no GitHub Pages, que pode registrar dados técnicos de acesso, como o endereço IP, por segurança, conforme a <a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">política de privacidade do GitHub</a>.</p>
   <p><b>Em outros sites:</b> Google Forms, YouTube, Instagram e LinkedIn têm cookies próprios quando você os abre.</p>
 
   <h2 id="seguranca">9. Segurança e incidentes</h2>
@@ -122,16 +141,19 @@
   <h2 id="mudancas">12. Mudanças nesta política</h2>
   <p>Se esta política mudar, a nova versão será publicada nesta página com a data atualizada. Se um dia o TEM passar a ter conta, servidor ou pagamento, avisaremos antes no app.</p>
 </main>
-<footer>
+<footer class="rodape">
   <div class="wrap">
-    <ul>
-      <li><a href="https://www.instagram.com/tem.app.oficial/" rel="noopener noreferrer">Instagram @tem.app.oficial</a></li>
-      <li><a href="https://www.linkedin.com/company/temofficial/" rel="noopener noreferrer">LinkedIn do TEM</a></li>
-      <li class="c">Contato: <a href="mailto:tem.app.oficial@gmail.com">tem.app.oficial@gmail.com</a></li>
-      <li><a href="privacy.html">Política de Privacidade</a></li>
+    <a class="marca" href="./" aria-label="TEM, página inicial"><svg width="36" height="36" aria-hidden="true"><use href="#i-logo"/></svg>TEM</a>
+    <ul class="r-redes">
+      <li><a href="https://www.instagram.com/tem.app.oficial/" target="_blank" rel="noopener noreferrer" aria-label="Instagram, abre em outra aba"><svg class="i" width="22" height="22" aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a></li>
+      <li><a href="https://www.linkedin.com/company/temofficial/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn, abre em outra aba"><svg class="i" width="22" height="22" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a></li>
+      <li><a href="mailto:tem.app.oficial@gmail.com"><svg class="i" width="22" height="22" aria-hidden="true"><use href="#i-email"/></svg>tem.app.oficial@gmail.com</a></li>
+    </ul>
+    <ul class="r-legal">
+      <li><a href="privacy.html" aria-current="page">Política de Privacidade</a></li>
       <li><a href="termos.html">Termos de Uso</a></li>
     </ul>
-    <span class="c">TEM: projeto acadêmico de Curitiba, feito pela equipe do projeto TEM. © 2026</span>
+    <p>© 2026 TEM. Projeto acadêmico de Curitiba, feito pela equipe do projeto TEM.</p>
   </div>
 </footer>
 </body>

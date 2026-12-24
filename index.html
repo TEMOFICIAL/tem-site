@@ -2,17 +2,17 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TEM: será que tem em casa?</title>
-<meta name="description" content="Estoque, gastos e dieta num app só. Saiba o que tem em casa, o que vence logo e o que cozinhar hoje.">
+<meta name="description" content="Saiba o que tem em casa, o que vence logo e o que cozinhar hoje. O TEM junta estoque, gastos e dieta num app só. Entre na lista de espera.">
 <link rel="canonical" href="https://tem-oficial.com.br/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="TEM">
 <meta property="og:title" content="TEM: será que tem em casa?">
-<meta property="og:description" content="Estoque, gastos e dieta num app só. Saiba o que tem em casa, o que vence logo e o que cozinhar hoje.">
+<meta property="og:description" content="Estoque, gastos e dieta num app só. Entre na lista de espera e seja um dos primeiros a usar.">
 <meta property="og:url" content="https://tem-oficial.com.br/">
 <meta property="og:image" content="https://tem-oficial.com.br/img/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -26,88 +26,360 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="telas.css">
+<script src="config.js" defer></script>
+<script src="site.js" defer></script>
 </head>
 <body>
+<!-- Ícones usados na página inteira -->
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="i-logo" viewBox="0 0 64 64"><path class="logo-line" d="M10 28 32 11l22 17v12c0 3-1 4-4 5M44 52H18a8 8 0 0 1-8-8V28" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="26" width="10" height="8" rx="2" fill="#E3AC33"/><rect x="31" y="23" width="12" height="11" rx="2" fill="#6A9E78"/><rect class="logo-fill" x="17" y="36" width="28" height="2.5" rx="1.2"/><rect x="18" y="41" width="12" height="7" rx="2" fill="#DD7350"/><path d="M40 46l5 5 12-13" fill="none" stroke="#7BB85C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M16.8 7.2h.01"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M8 11v5M8 8v.01M12 16v-5M12 13.2c0-1.4.9-2.2 2-2.2s2 .8 2 2.2V16"/></symbol>
+  <symbol id="i-email" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 6 8-6"/></symbol>
+  <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-certo" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-inicio" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M9.5 20v-5h5v5"/></symbol>
+  <symbol id="i-despensa" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 12h16M8 7.5h3M8 16.5h3"/></symbol>
+  <symbol id="i-folha" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15z"/><path d="M5 19 13 11"/></symbol>
+  <symbol id="i-barras" viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6"/></symbol>
+  <symbol id="i-balao" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.7-3A7.5 7.5 0 1 1 20 11.5z"/></symbol>
+  <symbol id="i-carrinho" viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 10.5h9.6L19.5 7H6.2"/><path d="M9 19h.01M16 19h.01"/></symbol>
+  <symbol id="i-alvo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 12h.01"/></symbol>
+  <symbol id="i-pao" viewBox="0 0 24 24"><path d="M6 11a3 3 0 0 1 1-5.8h10A3 3 0 0 1 18 11v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-prato" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M4 5v5M4 14v5M20 5v14"/></symbol>
+  <symbol id="i-copo" viewBox="0 0 24 24"><path d="M7 4h10l-1.2 16H8.2zM7.5 9.5h9"/></symbol>
+  <symbol id="i-panela" viewBox="0 0 24 24"><path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6zM2 11h20M9 7c0-1 1-1 1-2M14 7c0-1 1-1 1-2"/></symbol>
+  <symbol id="i-moto" viewBox="0 0 24 24"><circle cx="6.5" cy="17" r="2.5"/><circle cx="17.5" cy="17" r="2.5"/><path d="M9 17h6l1.5-6.5L15 6h-2.5M4 12h5.5l2 5"/></symbol>
+  <symbol id="i-coracao" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.2 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></symbol>
+</svg>
+
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<header class="wrap top">
-  <a class="brand" href="./" aria-label="TEM, página inicial"><svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><path class="logo-line" d="M10 28 32 11l22 17v12c0 3-1 4-4 5M44 52H18a8 8 0 0 1-8-8V28" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="26" width="10" height="8" rx="2" fill="#E3AC33"/><rect x="31" y="23" width="12" height="11" rx="2" fill="#6A9E78"/><rect class="logo-fill" x="17" y="36" width="28" height="2.5" rx="1.2"/><rect x="18" y="41" width="12" height="7" rx="2" fill="#DD7350"/><path d="M40 46l5 5 12-13" fill="none" stroke="#7BB85C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>TEM</a>
-  <nav aria-label="Principal"><a class="opt" href="./#funcoes">O que faz</a><a class="opt" href="./#telas">Telas</a><a href="privacy.html">Privacidade</a></nav>
-</header>
-<main id="conteudo">
-<section class="wrap hero">
-  <div>
-    <h1>Será que tem em casa?</h1>
-    <p class="sub">Estoque, gastos e dieta num app só</p>
 
-    <!-- BOTÃO DA GOOGLE PLAY
-         Quando o app estiver na loja, apague a linha do <span> abaixo e use esta no lugar:
-         <a class="play" href="https://play.google.com/store/apps/details?id=br.com.tem.app" rel="noopener noreferrer">Baixar na Google Play</a>
-    -->
-    <span class="play soon">Em breve na Google Play</span>
-
-    <div class="demo">
-      <p class="demo-label" id="demo-label">Exemplo de como o app responde. Toque num alimento:</p>
-      <div class="chips" role="group" aria-labelledby="demo-label">
-        <button type="button" data-q="leite" aria-pressed="true">Leite</button>
-        <button type="button" data-q="iogurte" aria-pressed="false">Iogurte</button>
-        <button type="button" data-q="feijao" aria-pressed="false">Feijão</button>
-        <button type="button" data-q="chocolate" aria-pressed="false">Chocolate</button>
+<header class="topo">
+  <div class="wrap topo-l">
+    <a class="marca" href="./" aria-label="TEM, página inicial"><svg width="36" height="36" aria-hidden="true"><use href="#i-logo"/></svg>TEM</a>
+    <nav class="menu" aria-label="Principal">
+      <button class="menu-b" type="button" aria-expanded="false" aria-controls="menu-l" aria-label="Abrir menu"><span></span><span></span></button>
+      <div class="menu-l" id="menu-l">
+        <a href="#funcoes">O que faz</a>
+        <a href="#telas">Telas</a>
+        <a href="#privacidade">Privacidade</a>
       </div>
-      <div class="answer" id="resposta" role="status"><b class="v ok">Tem</b><span>2 L de leite integral na geladeira. Vence em 5 dias.</span></div>
+    </nav>
+    <!-- O endereço da lista de espera fica em config.js. O e-mail abaixo só vale se o JavaScript estiver desligado. -->
+    <a class="btn mini" data-lista href="mailto:tem.app.oficial@gmail.com?subject=Lista%20de%20espera" target="_blank" rel="noopener noreferrer">Lista de espera</a>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<!-- 2. ABERTURA -->
+<section class="wrap abertura">
+  <div class="abertura-t">
+    <h1><span class="pal"><span>Será</span></span> <span class="pal"><span>que</span></span> <span class="pal"><span>tem</span></span> <span class="pal"><span>em</span></span> <span class="pal"><span>casa?</span></span></h1>
+    <p class="sub">Estoque, gastos e dieta num app só. Descubra o que tem, o que vence logo e o que cozinhar hoje.</p>
+    <div class="ima"><a class="btn grande" data-lista data-brilho href="mailto:tem.app.oficial@gmail.com?subject=Lista%20de%20espera" target="_blank" rel="noopener noreferrer">Quero fazer parte da lista de espera</a></div>
+    <!-- SELO DA GOOGLE PLAY
+         Quando o app estiver na loja, apague a linha do <p class="selo"> e use esta no lugar:
+         <a class="selo" href="https://play.google.com/store/apps/details?id=br.com.tem.app" target="_blank" rel="noopener noreferrer">Baixar na Google Play</a>
+    -->
+    <p class="selo"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>Em breve na Google Play</p>
+  </div>
+
+  <div class="abertura-c">
+    <div class="flutua">
+      <div class="cel">
+        <!-- TELA INÍCIO. Os nomes e números são de exemplo e podem ser mudados aqui. Esta tela é copiada sozinha para "Por dentro do app". -->
+        <div class="tela" id="tela-inicio" role="img" aria-label="Tela Início do TEM: Olá, Larissa. 14 itens em casa, 1 acabando e 4 que vencem em 3 dias. O iogurte natural vence em 1 dia.">
+          <div class="t-corpo">
+            <div class="t-topo"><span class="t-marca"><svg><use href="#i-logo"/></svg>TEM</span><span class="t-cart"><svg class="i"><use href="#i-carrinho"/></svg><b>1</b></span><span class="t-av">L</span></div>
+            <div class="t-data">Quarta, 23 de dezembro</div>
+            <div class="t-ola">Olá, Larissa</div>
+            <div class="t-cx t-meta"><span class="t-ic"><svg class="i"><use href="#i-alvo"/></svg></span><span>Meta: <b>2.000 kcal/dia</b><br>Orçamento: <b>R$ 800/mês</b></span><em>Mudar</em></div>
+            <div class="t-cx t-busca"><svg class="i"><use href="#i-busca"/></svg><span>Será que tem em casa?</span><b>Consultar</b></div>
+            <div class="t-cx t-tres"><span><b>14</b>itens em casa</span><span><b>1</b><i class="p-warn"></i>acabando</span><span><b>4</b><i class="p-bad"></i>vencem em 3 dias</span></div>
+            <div class="t-tit"><b>Use primeiro</b><em>Ver semana</em></div>
+            <div class="t-cx t-lista">
+              <div><span class="t-dias bad"><b>1</b>dia</span><span><b>Iogurte natural</b>4 un · Geladeira</span><em>Usar</em></div>
+              <div><span class="t-dias warn"><b>2</b>dias</span><span><b>Tomate</b>600 g · Geladeira</span><em>Usar</em></div>
+              <div><span class="t-dias warn"><b>3</b>dias</span><span><b>Queijo minas</b>300 g · Geladeira</span><em>Usar</em></div>
+              <div><span class="t-dias warn"><b>3</b>dias</span><span><b>Alface</b>1 un · Geladeira</span><em>Usar</em></div>
+            </div>
+          </div>
+          <span class="t-mais"></span>
+          <div class="t-abas"><span class="on"><svg class="i"><use href="#i-inicio"/></svg>Início</span><span><svg class="i"><use href="#i-despensa"/></svg>Despensa</span><span><svg class="i"><use href="#i-folha"/></svg>Dieta</span><span><svg class="i"><use href="#i-barras"/></svg>Gastos</span><span><svg class="i"><use href="#i-balao"/></svg>Feedback</span></div>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="phone"><img src="img/print-1-inicio.png" width="780" height="1688" alt="Tela inicial do TEM com a busca, os itens em casa e o que usar primeiro"></div>
 </section>
 
-<section class="wrap block" id="funcoes">
-  <h2>O que o TEM faz por você</h2>
-  <div class="shelf">
-    <article class="card"><span class="ic mustard"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><h3>Será que tem em casa?</h3><p>Digite o alimento e veja na hora se tem, quanto tem e onde está guardado.</p></article>
-    <article class="card"><span class="ic sage"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6v12M8 6v12M11.5 6v12M15 6v12M20 6v12"/></svg></span><h3>Código de barras</h3><p>Aponte a câmera para a embalagem e o TEM busca o nome do produto para você.</p></article>
-    <article class="card"><span class="ic coral"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20.5h4"/></svg></span><h3>Avisos de validade</h3><p>De manhã, o celular avisa o que vence hoje ou amanhã, a tempo de usar.</p></article>
-  </div>
-  <div class="shelf">
-    <article class="card"><span class="ic leaf"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15z"/><path d="M5 19 13 11"/></svg></span><h3>Cardápio na sua medida</h3><p>Café, almoço, lanche e jantar pela sua meta de calorias e pelo seu orçamento.</p></article>
-    <article class="card"><span class="ic mustard"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M2 11h20M9 7c0-1 1-1 1-2M14 7c0-1 1-1 1-2"/></svg></span><h3>Receitas brasileiras</h3><p>Mais de 50 pratos do dia a dia, com passo a passo e os ingredientes que você já tem.</p></article>
-    <article class="card"><span class="ic coral"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg></span><h3>Gastos e delivery</h3><p>Quanto foi para o mercado, quanto foi para o delivery e quanto sobra do orçamento.</p></article>
-  </div>
-</section>
-
-<!-- PRINTS: para trocar, substitua os arquivos na pasta img/ mantendo os mesmos nomes. -->
-<section class="prints" id="telas">
-  <div class="wrap"><h2>Por dentro do app</h2><p class="nota">Telas com dados de exemplo.</p></div>
-  <div class="strip" tabindex="0" role="region" aria-label="Telas do app, role para o lado">
-    <figure><div class="phone"><img src="img/print-1-inicio.png" width="780" height="1688" loading="lazy" alt="Tela Início com resumo da casa"></div><figcaption>Início</figcaption></figure>
-    <figure><div class="phone"><img src="img/print-2-despensa.png" width="780" height="1688" loading="lazy" alt="Tela Despensa com os alimentos da geladeira e do armário"></div><figcaption>Despensa</figcaption></figure>
-    <figure><div class="phone"><img src="img/print-3-cardapio.png" width="780" height="1688" loading="lazy" alt="Cardápio do dia com café da manhã, almoço, lanche e jantar"></div><figcaption>Cardápio de hoje</figcaption></figure>
-    <figure><div class="phone"><img src="img/print-4-receita.png" width="780" height="1688" loading="lazy" alt="Receita de frango grelhado com arroz, feijão e salada"></div><figcaption>Receita</figcaption></figure>
-    <figure><div class="phone"><img src="img/print-5-gastos.png" width="780" height="1688" loading="lazy" alt="Tela Gastos com o total do mês e gráfico de seis meses"></div><figcaption>Gastos</figcaption></figure>
-  </div>
-</section>
-
-<section class="wrap block">
-  <div class="panel">
-    <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="m9.2 12 2 2 3.6-4"/></svg>
-    <div>
-      <h2>Seus dados ficam no seu celular</h2>
-      <p>O TEM não pede conta nem senha e não envia sua despensa, seus gastos ou sua dieta para nenhum servidor. A internet só entra quando você lê um código de barras, lê uma nota fiscal ou abre um link, como o vídeo de uma receita.</p>
-      <a href="privacy.html">Ler a Política de Privacidade</a>
+<!-- 3. DEMONSTRAÇÃO -->
+<section class="faixa" id="demo" aria-labelledby="demo-t">
+  <div class="wrap demo">
+    <div class="demo-e rv">
+      <div>
+        <h2 id="demo-t">Pergunte antes de ir ao mercado</h2>
+        <p class="lead" id="demo-label">Toque num alimento e veja como o app responde. Os dados são de exemplo.</p>
+      </div>
+    </div>
+    <div class="demo-d rv">
+      <div>
+        <div class="glide" role="group" aria-labelledby="demo-label" data-n="4">
+          <span class="glide-p" aria-hidden="true"></span>
+          <button type="button" aria-pressed="true">Leite</button>
+          <button type="button" aria-pressed="false">Iogurte</button>
+          <button type="button" aria-pressed="false">Feijão</button>
+          <button type="button" aria-pressed="false">Chocolate</button>
+        </div>
+        <div class="resp">
+          <p class="resp-q"><svg class="i" width="22" height="22" aria-hidden="true"><use href="#i-busca"/></svg><span>Será que tem</span><span class="pilha"><span class="on">leite?</span><span>iogurte?</span><span>feijão?</span><span>chocolate?</span></span></p>
+          <!-- RESPOSTAS: uma para cada botão, na mesma ordem. -->
+          <div class="pilha resp-a">
+            <div class="on"><b class="v ok">Tem</b><p>2 L de leite integral na geladeira.</p><small>Vence em 5 dias</small></div>
+            <div><b class="v ok">Tem</b><p>4 un de iogurte natural na geladeira.</p><small>Vence amanhã, use primeiro</small></div>
+            <div><b class="v warn">Tem pouco</b><p>400 g de feijão no armário.</p><small>Já dá para pôr na lista de compras</small></div>
+            <div><b class="v bad">Não tem</b><p>Chocolate não está na sua despensa.</p><small>Pode comprar sem medo de repetir</small></div>
+          </div>
+          <p class="so-leitor" role="status"></p>
+        </div>
+      </div>
     </div>
   </div>
+</section>
+
+<!-- 4. O QUE FAZ -->
+<section class="wrap bloco" id="funcoes" aria-labelledby="funcoes-t">
+  <div class="rv"><h2 id="funcoes-t">O que o TEM faz por você</h2></div>
+  <div class="estante">
+    <div class="rv"><article class="card"><span class="ic mustard a-busca"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-busca"/></svg></span><h3>Será que tem em casa?</h3><p>Digite o alimento e veja na hora se tem, quanto tem e onde está guardado.</p></article></div>
+    <div class="rv"><article class="card"><span class="ic sage a-codigo"><svg class="i" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v12M8 6v12M11.5 6v12M15 6v12M20 6v12"/></svg></span><h3>Código de barras</h3><p>Aponte a câmera para a embalagem e o TEM busca o nome do produto para você.</p></article></div>
+    <div class="rv"><article class="card"><span class="ic coral a-sino"><svg class="i" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20.5h4"/></svg></span><h3>Avisos de validade</h3><p>De manhã, o celular avisa o que vence hoje ou amanhã, a tempo de usar.</p></article></div>
+  </div>
+  <div class="estante">
+    <div class="rv"><article class="card"><span class="ic leaf a-folha"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-folha"/></svg></span><h3>Cardápio na sua medida</h3><p>Café, almoço, lanche e jantar pela sua meta de calorias e pelo seu orçamento.</p></article></div>
+    <div class="rv"><article class="card"><span class="ic mustard a-panela"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-panela"/></svg></span><h3>Receitas brasileiras</h3><p>Mais de 50 pratos do dia a dia, com passo a passo e os ingredientes que você já tem.</p></article></div>
+    <div class="rv"><article class="card"><span class="ic coral a-barras"><svg class="i" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11"/><path d="M12 20V5"/><path d="M19 20v-6"/></svg></span><h3>Gastos e delivery</h3><p>Quanto foi para o mercado, quanto foi para o delivery e quanto sobra do orçamento.</p></article></div>
+  </div>
+</section>
+
+<!-- 5. POR DENTRO DO APP -->
+<section class="faixa telas-s" id="telas" aria-labelledby="telas-t">
+  <div class="wrap telas-c">
+    <div class="rv"><div><h2 id="telas-t">Por dentro do app</h2><p class="lead">Telas com dados de exemplo.</p></div></div>
+    <div class="glide abas" role="tablist" aria-label="Telas do app" data-n="5">
+      <span class="glide-p" aria-hidden="true"></span>
+      <button type="button" role="tab" id="aba-1" aria-controls="painel-1" aria-selected="true">Início</button>
+      <button type="button" role="tab" id="aba-2" aria-controls="painel-2" aria-selected="false" tabindex="-1">Despensa</button>
+      <button type="button" role="tab" id="aba-3" aria-controls="painel-3" aria-selected="false" tabindex="-1">Cardápio</button>
+      <button type="button" role="tab" id="aba-4" aria-controls="painel-4" aria-selected="false" tabindex="-1">Receita</button>
+      <button type="button" role="tab" id="aba-5" aria-controls="painel-5" aria-selected="false" tabindex="-1">Gastos</button>
+    </div>
+  </div>
+  <div class="rv palco"><div class="trilho">
+
+    <div class="painel on" role="tabpanel" id="painel-1" aria-labelledby="aba-1" tabindex="0">
+      <div class="painel-t">
+        <p class="num"><b data-conta>14</b> itens em casa</p>
+        <h3>Abra e já saiba o que usar primeiro</h3>
+        <p>A tela Início mostra o que vence nos próximos dias, o que está acabando e quanto do orçamento já foi.</p>
+      </div>
+      <div class="cel"><div class="tela" data-copia="tela-inicio"></div></div>
+    </div>
+
+    <div class="painel" role="tabpanel" id="painel-2" aria-labelledby="aba-2" tabindex="0">
+      <div class="painel-t">
+        <p class="num"><b data-conta>R$ 192,70</b> em comida guardada</p>
+        <h3>Geladeira, armário e congelador, cada um no seu lugar</h3>
+        <p>Cada alimento mostra quanto resta e quando vence. Filtre por lugar ou veja só o que está perto da validade.</p>
+      </div>
+      <div class="cel"><div class="tela" role="img" aria-label="Tela Despensa: 14 itens separados por geladeira e armário, com quantidade e validade de cada um.">
+        <div class="t-corpo">
+          <div class="t-cab"><span><b>Despensa</b>14 itens · R$ 192,70 em estoque</span><em class="t-bt">Lista de compras</em></div>
+          <div class="t-cx t-busca"><svg class="i"><use href="#i-busca"/></svg><span>Buscar alimento</span></div>
+          <div class="t-filtros"><b>Todos</b><span>Geladeira</span><span>Armário</span><span>Congelador</span></div>
+          <div class="t-tit t-lugar"><b><i class="p-sage"></i>Geladeira</b><span>6 itens</span></div>
+          <div class="t-grade">
+            <div class="t-cx"><span>Alface</span><b>1 un</b><i class="t-ba b50"></i><small>Hortifrúti</small><small class="warn">3 dias</small></div>
+            <div class="t-cx"><span>Iogurte natural</span><b>4 un</b><i class="t-ba b66"></i><small>Laticínios</small><small class="bad">amanhã</small></div>
+            <div class="t-cx"><span>Leite integral</span><b>2 L</b><i class="t-ba b50"></i><small>Laticínios</small><small class="neu">28/12</small></div>
+            <div class="t-cx"><span>Ovos</span><b>10 un</b><i class="t-ba b83"></i><small>Carnes e ovos</small><small class="neu">04/01</small></div>
+            <div class="t-cx"><span>Queijo minas</span><b>300 g</b><i class="t-ba b75"></i><small>Laticínios</small><small class="warn">3 dias</small></div>
+            <div class="t-cx"><span>Tomate</span><b>600 g</b><i class="t-ba b75"></i><small>Hortifrúti</small><small class="warn">2 dias</small></div>
+          </div>
+          <div class="t-tit t-lugar"><b><i class="p-mustard"></i>Armário</b><span>6 itens</span></div>
+          <div class="t-grade">
+            <div class="t-cx"><span>Arroz</span><b>3,5 kg</b><i class="t-ba b66"></i><small>Grãos</small><small class="neu">10/06</small></div>
+            <div class="t-cx"><span>Azeite</span><b>400 ml</b><i class="t-ba b83"></i><small>Mercearia</small><small class="neu">02/08</small></div>
+          </div>
+        </div>
+        <span class="t-mais"></span>
+        <div class="t-abas"><span><svg class="i"><use href="#i-inicio"/></svg>Início</span><span class="on"><svg class="i"><use href="#i-despensa"/></svg>Despensa</span><span><svg class="i"><use href="#i-folha"/></svg>Dieta</span><span><svg class="i"><use href="#i-barras"/></svg>Gastos</span><span><svg class="i"><use href="#i-balao"/></svg>Feedback</span></div>
+      </div></div>
+    </div>
+
+    <div class="painel" role="tabpanel" id="painel-3" aria-labelledby="aba-3" tabindex="0">
+      <div class="painel-t">
+        <p class="num"><b data-conta>1.801 kcal</b> no dia, para uma meta de 2.000</p>
+        <h3>O dia inteiro montado para você</h3>
+        <p>Café, almoço, lanche e jantar pela sua meta e pelo seu orçamento. Não gostou de um prato? Troque só ele.</p>
+      </div>
+      <div class="cel"><div class="tela" role="img" aria-label="Cardápio de hoje: tapioca com queijo, frango grelhado com arroz, feijão e salada, iogurte com granola e banana, e macarrão à bolonhesa. Total do dia: 1.801 kcal.">
+        <div class="t-corpo">
+          <div class="t-tit t-primeiro"><b>Cardápio de hoje</b><em>Semana</em><em>Receitas</em></div>
+          <div class="t-cx t-lista t-pratos">
+            <div><span class="t-ic"><svg class="i"><use href="#i-pao"/></svg></span><span><b>Tapioca com queijo</b>Café da manhã · 251 kcal</span><small class="ok">feito</small></div>
+            <div><span class="t-ic"><svg class="i"><use href="#i-prato"/></svg></span><span><b>Frango grelhado com arroz, feijão e salada</b>Almoço · 711 kcal</span><em class="t-troca">Trocar</em></div>
+            <div><span class="t-ic"><svg class="i"><use href="#i-copo"/></svg></span><span><b>Iogurte com granola e banana</b>Lanche · 252 kcal</span><em class="t-troca">Trocar</em></div>
+            <div><span class="t-ic"><svg class="i"><use href="#i-panela"/></svg></span><span><b>Macarrão à bolonhesa</b>Jantar · 587 kcal</span><em class="t-troca">Trocar</em></div>
+          </div>
+          <div class="t-total">Total do dia: <b>1.801 kcal</b> · P 101 g · C 257 g · G 40 g · R$ 18,44</div>
+          <div class="t-bt cheio">Gerar outro cardápio</div>
+          <div class="t-bt cheio"><svg class="i"><use href="#i-moto"/></svg>Comi fora ou pedi delivery</div>
+          <div class="t-bt cheio">+ Criar refeição personalizada</div>
+          <div class="t-nota">Confira sempre o rótulo dos produtos. O app pode não saber de traços ou contaminação cruzada.</div>
+        </div>
+        <span class="t-mais"></span>
+        <div class="t-abas"><span><svg class="i"><use href="#i-inicio"/></svg>Início</span><span><svg class="i"><use href="#i-despensa"/></svg>Despensa</span><span class="on"><svg class="i"><use href="#i-folha"/></svg>Dieta</span><span><svg class="i"><use href="#i-barras"/></svg>Gastos</span><span><svg class="i"><use href="#i-balao"/></svg>Feedback</span></div>
+      </div></div>
+    </div>
+
+    <div class="painel" role="tabpanel" id="painel-4" aria-labelledby="aba-4" tabindex="0">
+      <div class="painel-t">
+        <p class="num"><b data-conta>6</b> de 11 ingredientes já em casa</p>
+        <h3>Passo a passo com o que você já tem</h3>
+        <p>A receita marca o que tem em casa e põe o que falta na lista de compras. Ajuste as porções e veja o vídeo no YouTube.</p>
+      </div>
+      <div class="cel"><div class="tela" role="img" aria-label="Receita de frango grelhado com arroz, feijão e salada: 45 minutos, 711 kcal, com arroz e feijão em casa e óleo em falta.">
+        <div class="t-corpo t-rec">
+          <div class="t-video"><span></span><b>Ver vídeo no YouTube</b></div>
+          <div class="t-prato"><b>Frango grelhado com arroz, feijão e salada</b><svg class="i"><use href="#i-coracao"/></svg></div>
+          <div class="t-tags"><small class="ok">Sem lactose</small><small class="ok">Sem glúten</small><small class="neu">45 min</small><small class="neu">Fácil</small></div>
+          <div class="t-porc"><b>Porções</b><span><i>−</i>1<i>+</i></span>R$ 6,47</div>
+          <div class="t-macro"><span>Calorias<b>711 kcal</b></span><span>Proteína<b>50 g</b></span><span>Carbo<b>97 g</b></span><span>Gordura<b>13 g</b></span></div>
+          <div class="t-tit"><b>Ingredientes</b><span>6 de 11 em casa</span></div>
+          <div class="t-cx t-lista t-ingr">
+            <div><span class="t-ok"><svg class="i"><use href="#i-certo"/></svg></span><span><b>Arroz branco</b>tem em casa</span><b>75 g</b></div>
+            <div><span class="t-ok"><svg class="i"><use href="#i-certo"/></svg></span><span><b>Feijão carioca</b>tem em casa</span><b>50 g</b></div>
+            <div><span class="t-ok falta">!</span><span><b>Óleo</b>falta</span><em class="t-troca">+ Lista</em></div>
+            <div><span class="t-ok"><svg class="i"><use href="#i-certo"/></svg></span><span><b>Tomate</b>tem em casa</span><b>80 g</b></div>
+          </div>
+        </div>
+        <div class="t-acoes"><span>Modo cozinhar</span><b>Fiz este prato</b></div>
+      </div></div>
+    </div>
+
+    <div class="painel" role="tabpanel" id="painel-5" aria-labelledby="aba-5" tabindex="0">
+      <div class="painel-t">
+        <p class="num"><b data-conta>R$ 64</b> economizados no mês</p>
+        <h3>Para onde foi o dinheiro da comida</h3>
+        <p>Mercado e delivery separados, comparação com os últimos meses e quanto você economizou usando antes de vencer.</p>
+      </div>
+      <div class="cel"><div class="tela" role="img" aria-label="Tela Gastos: R$ 502,80 em dezembro, 63% do orçamento de R$ 800, com gráfico de seis meses e R$ 64,00 usados antes de vencer.">
+        <div class="t-corpo">
+          <div class="t-cab"><span><b>Gastos</b>Mercado e refeições fora, por mês</span><em class="t-bt">Orçamento</em></div>
+          <div class="t-cx t-graf">
+            <div class="t-data">Dezembro até hoje</div>
+            <div class="t-valor">R$ 502,80<small class="ok">−28% vs. novembro</small></div>
+            <i class="t-ba b63"></i>
+            <div class="t-entre"><span>63% do orçamento</span><span>R$ 800,00</span></div>
+            <svg class="t-colunas" viewBox="0 0 326 150"><path class="g-l" d="M34 14h292M34 73h292M34 132h292"/><path class="g-o" d="M34 38h292"/><g class="g-b"><rect x="44" y="60" width="27" height="72" rx="4"/><rect x="92" y="52" width="27" height="80" rx="4"/><rect x="140" y="65" width="27" height="67" rx="4"/><rect x="188" y="55" width="27" height="77" rx="4"/><rect x="236" y="50" width="27" height="82" rx="4"/></g><rect class="g-h" x="284" y="73" width="27" height="59" rx="4"/><g class="g-t"><text x="4" y="18">1k</text><text x="4" y="77">500</text><text x="4" y="136">0</text><text x="49" y="148">jul</text><text x="94" y="148">ago</text><text x="143" y="148">set</text><text x="191" y="148">out</text><text x="238" y="148">nov</text><text x="286" y="148">dez</text></g><text class="g-ot" x="257" y="31">orçamento</text></svg>
+          </div>
+          <div class="t-grade">
+            <div class="t-cx t-nums"><div class="t-data">Usado antes de vencer</div><b class="verde">R$ 64,00</b><span>3 itens usados nos últimos 3 dias de validade</span></div>
+            <div class="t-cx t-nums"><div class="t-data">Desperdiçado</div><b>R$ 0,00</b><span>nada venceu este mês</span></div>
+          </div>
+          <div class="t-cx t-deliv"><span class="t-ic coral"><svg class="i"><use href="#i-moto"/></svg></span><span><span class="t-data">Delivery e refeições fora</span>Este mês: <b>R$ 72,50</b> em 2 pedidos. Isso dá <b>9%</b> do orçamento.<em>+ Registrar refeição fora</em></span></div>
+        </div>
+        <span class="t-mais"></span>
+        <div class="t-abas"><span><svg class="i"><use href="#i-inicio"/></svg>Início</span><span><svg class="i"><use href="#i-despensa"/></svg>Despensa</span><span><svg class="i"><use href="#i-folha"/></svg>Dieta</span><span class="on"><svg class="i"><use href="#i-barras"/></svg>Gastos</span><span><svg class="i"><use href="#i-balao"/></svg>Feedback</span></div>
+      </div></div>
+    </div>
+
+  </div></div>
+</section>
+
+<!-- 6. COMO FUNCIONA -->
+<section class="wrap bloco" id="como" aria-labelledby="como-t">
+  <div class="rv"><h2 id="como-t">Como funciona</h2></div>
+  <ol class="passos">
+    <li class="rv"><div class="passo">
+      <div class="cena" aria-hidden="true"><svg viewBox="0 0 160 96"><path class="c-mira" d="M22 26v-8a6 6 0 0 1 6-6h8M124 12h8a6 6 0 0 1 6 6v8M138 70v8a6 6 0 0 1-6 6h-8M36 84h-8a6 6 0 0 1-6-6v-8"/><path class="c-cod" d="M44 28v40M52 28v40M58 28v40M68 28v40M74 28v40M84 28v40M92 28v40M98 28v40M108 28v40M116 28v40"/><path class="c-laser" d="M34 30h92"/></svg></div>
+      <h3><span>1</span>Escaneie</h3>
+      <p>Aponte a câmera para o código de barras ou digite o nome. Depois é só confirmar a quantidade e a validade.</p>
+    </div></li>
+    <li class="rv"><div class="passo">
+      <div class="cena" aria-hidden="true"><div class="c-bal"><span>Tem feijão?</span><b class="v warn">Tem pouco</b></div></div>
+      <h3><span>2</span>Saiba o que tem</h3>
+      <p>Antes de sair, pergunte. O TEM responde na hora e mostra o que vence primeiro.</p>
+    </div></li>
+    <li class="rv"><div class="passo">
+      <div class="cena" aria-hidden="true"><ul class="c-lista"><li class="feito"><i><svg class="i"><use href="#i-certo"/></svg></i>Feijão</li><li><i></i>Óleo</li><li><i></i>Cebola</li></ul></div>
+      <h3><span>3</span>Compre só o que falta</h3>
+      <p>O que está acabando vai para a lista de compras. Marcou como comprado, a despensa se atualiza.</p>
+    </div></li>
+  </ol>
+</section>
+
+<!-- 7. PRIVACIDADE -->
+<section class="faixa" id="privacidade" aria-labelledby="priv-t">
+  <div class="wrap priv">
+    <div class="rv"><div>
+      <h2 id="priv-t">Seus dados ficam no seu celular</h2>
+      <p class="lead">O TEM não pede conta nem senha e não envia sua despensa, seus gastos ou sua dieta para nenhum servidor.</p>
+      <a class="link" href="privacy.html">Ler a Política de Privacidade</a>
+    </div></div>
+    <div class="rv"><dl class="cofre">
+      <div><dt><svg class="i" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="m9.2 12 2 2 3.6-4"/></svg>Fica só no aparelho</dt><dd>Despensa, validades, lista de compras, gastos, metas, alergias e cardápio.</dd></div>
+      <div><dt><svg class="i" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></svg>Usa a internet</dt><dd>Quando você lê um código de barras ou uma nota fiscal, ou abre um link. O leitor de câmera do Google envia a ele métricas técnicas, sem imagens.</dd></div>
+    </dl></div>
+  </div>
+</section>
+
+<!-- 8. CHAMADA FINAL -->
+<section class="final" id="lista" aria-labelledby="final-t">
+  <div class="wrap rv"><div class="final-c">
+    <h2 id="final-t">Seja um dos primeiros a usar o TEM</h2>
+    <p>Entre na lista e receba o aviso quando o app chegar à Google Play.</p>
+    <div class="final-b">
+      <div class="ima"><a class="btn grande claro" data-lista data-brilho href="mailto:tem.app.oficial@gmail.com?subject=Lista%20de%20espera" target="_blank" rel="noopener noreferrer">Quero fazer parte da lista de espera</a></div>
+      <button class="curti" type="button" aria-pressed="false">
+        <svg viewBox="0 0 48 44" width="30" height="28" aria-hidden="true"><defs><clipPath id="c-cora"><path d="M24 41S4 29 4 15.5C4 8.6 9.2 4 14.8 4c4 0 7.3 2.2 9.2 5.6C25.900 6.200 29.200 4 33.200 4 38.800 4 44 8.600 44 15.500 44 29 24 41 24 41z"/></clipPath></defs><g clip-path="url(#c-cora)"><g class="cora-n"><path class="cora-o" d="M-48 6q12-7 24 0t24 0 24 0 24 0 24 0v54H-48z"/></g></g><path class="cora-l" d="M24 41S4 29 4 15.500C4 8.600 9.200 4 14.800 4c4 0 7.300 2.200 9.200 5.600C25.900 6.200 29.200 4 33.200 4 38.800 4 44 8.600 44 15.500 44 29 24 41 24 41z"/></svg>
+        Curti a ideia
+      </button>
+    </div>
+    <p class="mini-t">O botão da lista abre um formulário do Google em outra aba, que pede nome, e-mail e celular. É para maiores de 18 anos.</p>
+    <p class="mini-t curti-s" role="status"></p>
+  </div></div>
+</section>
+
+<!-- CONTATO -->
+<section class="wrap contato" id="contato" aria-labelledby="contato-t">
+  <h2 id="contato-t">Fale com a gente</h2>
+  <ul>
+    <li><a href="https://www.instagram.com/tem.app.oficial/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @tem.app.oficial, abre em outra aba"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-instagram"/></svg><span><b>Instagram</b> @tem.app.oficial</span></a></li>
+    <li><a href="https://www.linkedin.com/company/temofficial/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn TEM, abre em outra aba"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-linkedin"/></svg><span><b>LinkedIn</b> TEM</span></a></li>
+    <li><a href="mailto:tem.app.oficial@gmail.com" aria-label="E-mail tem.app.oficial@gmail.com"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-email"/></svg><span><b>E-mail</b> tem.app.oficial@gmail.com</span></a></li>
+  </ul>
 </section>
 </main>
-<footer>
+
+<!-- 9. RODAPÉ -->
+<footer class="rodape">
   <div class="wrap">
-    <ul>
-      <li><a href="https://www.instagram.com/tem.app.oficial/" rel="noopener noreferrer">Instagram @tem.app.oficial</a></li>
-      <li><a href="https://www.linkedin.com/company/temofficial/" rel="noopener noreferrer">LinkedIn do TEM</a></li>
-      <li class="c">Contato: <a href="mailto:tem.app.oficial@gmail.com">tem.app.oficial@gmail.com</a></li>
+    <a class="marca" href="./" aria-label="TEM, página inicial"><svg width="36" height="36" aria-hidden="true"><use href="#i-logo"/></svg>TEM</a>
+    <ul class="r-redes">
+      <li><a href="https://www.instagram.com/tem.app.oficial/" target="_blank" rel="noopener noreferrer" aria-label="Instagram, abre em outra aba"><svg class="i" width="22" height="22" aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a></li>
+      <li><a href="https://www.linkedin.com/company/temofficial/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn, abre em outra aba"><svg class="i" width="22" height="22" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a></li>
+      <li><a href="mailto:tem.app.oficial@gmail.com"><svg class="i" width="22" height="22" aria-hidden="true"><use href="#i-email"/></svg>tem.app.oficial@gmail.com</a></li>
+    </ul>
+    <ul class="r-legal">
       <li><a href="privacy.html">Política de Privacidade</a></li>
       <li><a href="termos.html">Termos de Uso</a></li>
     </ul>
-    <span class="c">TEM: projeto acadêmico de Curitiba, feito pela equipe do projeto TEM. © 2026</span>
+    <p>© 2026 TEM. Projeto acadêmico de Curitiba, feito pela equipe do projeto TEM.</p>
   </div>
 </footer>
-<script src="demo.js" defer></script>
 </body>
 </html>
